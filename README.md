@@ -51,14 +51,14 @@ A simple flight booking demo web application built for a workshop on automation 
 ### Run
 
 ```bash
-mvn compile exec:java -Dexec.mainClass=org.example.Main
+mvn compile exec:java -Dexec.mainClass=com.tpg.Main
 ```
 
 Or compile and run directly:
 
 ```bash
 mvn compile
-java -cp target/classes org.example.Main
+java -cp target/classes com.tpg.Main
 ```
 
 The app starts at: **http://localhost:8080/**
