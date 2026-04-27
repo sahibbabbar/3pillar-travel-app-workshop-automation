@@ -254,10 +254,22 @@ function handleTripTypeChange() {
   const returnInput = document.getElementById("booking-return-date");
   if (tripType === "roundtrip") {
     returnCol.classList.remove("d-none");
-    returnInput.setAttribute("required", "");
+    returnCol.style.display = "";
+    returnCol.hidden = false;
+    returnInput.disabled = false;
+    returnInput.required = true;
+    const dep = document.getElementById("booking-date").value;
+    if (dep) {
+      returnInput.setAttribute("min", dep);
+      if (returnInput.value && returnInput.value < dep) returnInput.value = dep;
+    }
   } else {
     returnCol.classList.add("d-none");
-    returnInput.removeAttribute("required");
+    returnCol.style.display = "none";
+    returnCol.hidden = true;
+    returnInput.required = false;
+    returnInput.value = "";
+    returnInput.disabled = true;
   }
 }
 
